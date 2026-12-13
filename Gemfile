@@ -75,5 +75,5 @@ gem "tailwindcss-rails", "~> 4.7"
 gem "faker", "~> 3.8"
 # Handles CORS for the game attempts API, which the games call from another origin
 gem "rack-cors", "~> 3.0"
-
+# Used as our Action Mailer sending method
 gem "resend", "~> 1.23"
