@@ -2,7 +2,24 @@ require "test_helper"
 require "axe-capybara"
 require "axe/matchers/be_axe_clean"
 
-class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
+# Chrome 158+ rejects the wildcard origin ("*") that Capybara 3.40.0 passes to
+# Storage.clearDataForOrigin when resetting sessions, raising
+# "invalid argument: * is not a valid URL" in teardown. Fall back to clearing
+# the origin of the Capybara test server. Remove once Capybara fixes this upstream.
+module CapybaraChromeResetPatch
+  def execute_cdp(cmd, params = {})
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    server = Capybara.current_session.server
+    super(cmd, **params, origin: "http://#{server.host}:#{server.port}")
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(CapybaraChromeResetPatch)
+
+class ApplicationSystemTestCase< ActionDispatch::SystemTestCase
   if ENV["CAPYBARA_SERVER_PORT"]
     served_by host: "rails-app", port: ENV["CAPYBARA_SERVER_PORT"]
 
