@@ -59,6 +59,8 @@ Rails.application.configure do
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "classroom.endsideout.org", protocol: "https" }
+  config.action_mailer.delivery_method = :resend
+  config.x.default_mail_from = "no-reply@endsideout.org"
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {
