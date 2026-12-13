@@ -5,7 +5,9 @@ require "axe/matchers/be_axe_clean"
 # Chrome 158+ rejects the wildcard origin ("*") that Capybara 3.40.0 passes to
 # Storage.clearDataForOrigin when resetting sessions, raising
 # "invalid argument: * is not a valid URL" in teardown. Fall back to clearing
-# the origin of the Capybara test server. Remove once Capybara fixes this upstream.
+# the origin of the Capybara test server.
+# TODO: Remove this patch once a Capybara release includes
+# https://github.com/teamcapybara/capybara/pull/2868
 module CapybaraChromeResetPatch
   def execute_cdp(cmd, params = {})
     super
